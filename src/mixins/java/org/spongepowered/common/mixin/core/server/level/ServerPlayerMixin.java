@@ -271,10 +271,8 @@ public abstract class ServerPlayerMixin extends PlayerMixin implements SubjectBr
     public void bridge$setLanguage(final Locale language) {
         this.impl$language = language;
 
-        // Update locale on Channel, used for sending localized messages
         if (this.connection != null) {
-            final Channel channel = ((ConnectionAccessor) ((ServerCommonPacketListenerImplAccessor) this.connection).accessor$connection()).accessor$channel();
-            channel.attr(SpongeAdventure.CHANNEL_LOCALE).set(language);
+            // TODO set adventure locale ?
 
             this.containerMenu.broadcastFullState();
         }

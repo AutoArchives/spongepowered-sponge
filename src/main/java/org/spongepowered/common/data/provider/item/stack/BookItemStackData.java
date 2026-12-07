@@ -87,7 +87,7 @@ public final class BookItemStackData {
                         })
                         .set((h, v) -> {
                             final WrittenBookContent content = h.getOrDefault(DataComponents.WRITTEN_BOOK_CONTENT, WrittenBookContent.EMPTY);
-                            var pages = v.stream().map(SpongeAdventure::asVanillaMutable).map(Component.class::cast).map(Filterable::passThrough).toList();
+                            var pages = v.stream().map(SpongeAdventure::asVanilla).map(Filterable::passThrough).toList();
                             h.set(DataComponents.WRITTEN_BOOK_CONTENT,
                                     new WrittenBookContent(content.title(), content.author(), content.generation(), pages, content.resolved()));
                         })
